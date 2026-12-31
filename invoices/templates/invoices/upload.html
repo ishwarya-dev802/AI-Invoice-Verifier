@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Invoice Verifier</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            max-width: 550px;
+            margin: 50px auto;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #243b64;
+        }
+
+        p {
+            color: #555;
+        }
+
+        input {
+            margin: 20px;
+        }
+
+        button {
+            background: #243b64;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>AI Invoice Verifier</h1>
+        <p>Upload an invoice PDF or scanned image for verification.</p>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="file" name="invoice" accept=".pdf,.png,.jpg,.jpeg" required>
+            <br>
+            <button type="submit">Upload Invoice</button>
+            {% if message %}
+    <p style="color: green;">{{ message }}</p>
+{% endif %}
+{% if extracted_text %}
+<h2>Extracted Invoice Text</h2>
+<pre>{{ extracted_text }}</pre>
+{% endif %}
+{% if invoice_details %}
+    <h2>Invoice Details</h2>
+
+    <p><strong>Vendor:</strong> {{ invoice_details.vendor }}</p>
+
+    <p><strong>Invoice Number:</strong> {{ invoice_details.invoice_number }}</p>
+
+    <p><strong>Invoice Date:</strong> {{ invoice_details.invoice_date }}</p>
+
+    <p><strong>Total Amount:</strong> {{ invoice_details.total_amount }}</p>
+{% endif %}
+{% if verification_result %}
+    <h2>Verification Result</h2>
+
+    <h3>{{ verification_result.status }}</h3>
+
+    {% if verification_result.issues %}
+        <h4>Issues Found:</h4>
+        <ul>
+            {% for issue in verification_result.issues %}
+                <li>{{ issue }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No missing fields detected.</p>
+    {% endif %}
+{% endif %}
+{% if amount_summary %}
+    <h2>Amount Summary</h2>
+
+    <p><strong>Subtotal:</strong> {{ amount_summary.subtotal }}</p>
+
+    <p><strong>Tax:</strong> {{ amount_summary.tax }}</p>
+
+    <p><strong>Total:</strong> {{ amount_summary.total }}</p>
+{% endif %}
+<h3>Extracted Line Items</h3>
+
+{% if line_items %}
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Quantity</th>
+            <th>Description</th>
+            <th>Rate</th>
+            <th>Subtotal</th>
+        </tr>
+
+        {% for item in line_items %}
+        <tr>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.description }}</td>
+            <td>{{ item.rate }}</td>
+            <td>{{ item.subtotal }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <p>No line items found.</p>
+{% endif %}
+        </form>
+    </div>
+</body>
+</html>
