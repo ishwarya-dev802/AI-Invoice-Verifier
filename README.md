@@ -170,7 +170,7 @@ More details are available in `AI_Workflow.md`.
 
 ## Demo
 
-Demo video: [Add your 3–5 minute demo video link here]
+[Watch the 3–5 minute demo video](https://drive.google.com/file/d/1DRHoUeniDVFZd5Ab7HoVReijIUtCGz96/view?usp=sharing)
 
 ## GitHub Repository
 
