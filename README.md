@@ -1,27 +1,52 @@
 
-# AI Invoice Verifier
+# AI Invoice Verifier: Ishwarya Nimmakayala
 
-## Project Overview
+## The problem, in my words
 
-AI Invoice Verifier is a web-based application that helps users verify invoice documents by extracting important information and identifying possible errors.
+Invoices may contain missing information, incorrect amounts, duplicate entries, or mismatched calculations. These errors can lead to incorrect payments.
 
-Users can upload invoice PDFs and view extracted details, amount summaries, line items, and verification results.
+I built a Django web application that extracts important invoice details, checks the information, and flags suspicious or incomplete invoices for human review.
 
-The system flags suspicious or incomplete invoices for human review instead of automatically approving them.
+The application does not automatically approve payments. It helps users identify potential issues before proceeding.
 
-## Features
+## Questions I asked (and the answers), and questions I'd still ask
+
+I considered the following questions while building the application:
+
+- Should an invoice with missing information be accepted?  
+  **Decision:** No. It should be flagged for human review.
+- Should duplicate invoices be identified?  
+  **Decision:** Yes. The application checks for previously recorded invoices.
+- Should the application automatically approve payments?  
+  **Decision:** No. Final verification should involve a human.
+
+**Questions I'd still ask:**
+- Should scanned invoices and image-based PDFs also be supported?
+- What additional invoice formats and validation rules should be supported?
+- Should the application integrate with an existing accounting or payment system?
+
+## Assumptions I made
+
+- Users upload PDF invoices.
+- Invoices contain readable text.
+- Important invoice details can be extracted using predefined patterns.
+- Subtotal, tax, and total values should be mathematically consistent.
+- Incomplete or suspicious invoices require human review.
+- The application is a verification aid, not an automatic payment approval system.
+
+## What I built and how to run it
+
+### Features
 
 - Upload invoice PDF files.
-- Extract invoice text.
-- Identify vendor name, invoice number, invoice date, and total amount.
-- Extract subtotal, tax, and total.
-- Extract line-item details such as quantity, description, rate, and subtotal.
+- Extract vendor name, invoice number, invoice date, and total amount.
+- Extract subtotal, tax, and line-item details.
 - Detect duplicate invoices.
 - Validate subtotal and tax calculations.
 - Identify missing invoice information.
 - Flag mismatches for human review.
 
-## Technologies Used
+### Technologies used
 
 - Python
 - Django
@@ -29,13 +54,11 @@ The system flags suspicious or incomplete invoices for human review instead of a
 - Regular Expressions (Regex)
 - PyMuPDF
 - SQLite
-- VS Code
 
-## Project Structure
+### Project structure
 
 ```text
 AI_Invoice_Verifier/
-│
 ├── invoice_project/
 ├── invoices/
 │   ├── templates/
@@ -47,43 +70,45 @@ AI_Invoice_Verifier/
 │   ├── models.py
 │   ├── views.py
 │   └── urls.py
-│
-├── media/
+├── Questions_and_Assumptions.md
+├── AI_Workflow.md
 ├── verification_log.md
+├── requirements.txt
 ├── manage.py
 └── README.md
 ```
 
-## Installation and Setup
+### Installation and setup
 
 1. Clone the repository:
 
 ```bash
-git clone <your-github-repository-url>
+git clone https://github.com/ishwarya-dev802/AI-Invoice-Verifier.git
 ```
 
 2. Navigate to the project folder:
 
 ```bash
-cd AI_Invoice_Verifier
+cd AI-Invoice-Verifier
 ```
 
-3. Create a virtual environment:
+3. Create and activate a virtual environment:
 
 ```bash
 python -m venv venv
-```
-
-4. Activate the environment on Windows:
-
-```bash
 venv\Scripts\activate
 ```
 
-5. Install dependencies:
+4. Install dependencies:
 
 ```bash
-pip install django pymupdf pillow python-dotenv
+pip install -r requirements.txt
+```
+
+5. Create a `.env` file in the project root and add a Django secret key:
+
+```text
+SECRET_KEY=your_django_secret_key
 ```
 
 6. Apply database migrations:
@@ -104,54 +129,49 @@ python manage.py runserver
 http://127.0.0.1:8000/
 ```
 
-## Verification Approach
+## How I checked it works
 
-The application uses rule-based validation to identify:
+## How I checked it works
 
-- Missing invoice fields.
-- Duplicate invoices.
-- Invalid or non-positive invoice totals.
-- Subtotal and tax calculation mismatches.
-- Line-item subtotal mismatches.
+I tested the application using two sample PDF invoices and additional controlled test scenarios.
 
-Invoices with detected issues are marked as "Needs Human Review".
+The tests covered:
+- Correct invoice extraction.
+- Duplicate invoice detection.
+- Missing invoice number, vendor, and date.
+- Incorrect total amount.
+- Subtotal mismatch.
+- Invalid file upload (`.txt`).
+- Invalid PDF content (`.txt.pdf`).
 
-## Design Decisions and Assumptions
+I compared extracted details and calculated amounts against the original invoice data. I also checked whether errors were correctly flagged for human review.
 
-- PDF text extraction is performed using PyMuPDF.
-- Regular expressions are used to identify invoice fields and amounts.
-- Duplicate detection uses vendor name and invoice number.
-- Amount comparisons allow a small tolerance of 0.01.
-- The application does not automatically approve payments.
-- Flagged invoices require human verification.
+One TXT upload test resulted in a server error. This is documented as a known issue in `verification_log.md`.
 
-## Testing
+Detailed test results are documented in `verification_log.md`.
+## How I used AI tools
 
-Five test scenarios have been documented in `verification_log.md`:
+I used ChatGPT as a development assistant to understand requirements, plan the Django application, work through Python logic, debug errors, and improve documentation.
 
-1. Correct invoice.
-2. Duplicate invoice.
-3. Subtotal mismatch.
-4. Missing invoice number.
-5. Missing vendor.
+I reviewed the suggested code, implemented changes in my project, and tested the application locally.
 
-## Known Limitations
+The current invoice extraction and verification logic is rule-based using Python and regular expressions. No external AI model or AI API is integrated into the application.
 
-- Scanned PDF OCR is not implemented.
-- The current parser is designed around tested invoice layouts.
-- Different invoice formats may require additional parsing rules.
-- AI-based extraction is not yet implemented.
-- Human review is necessary before an invoice can be considered verified.
+More details are available in `AI_Workflow.md`.
 
-## Future Improvements
+## What I'd do next with more time
 
 - Add OCR support for scanned invoices.
-- Integrate AI-based invoice extraction.
-- Support multiple invoice formats.
-- Improve the review interface.
-- Add manual reviewer decisions and audit history.
-- Deploy the application online.
+- Improve extraction for different invoice layouts.
+- Add more comprehensive validation rules.
+- Introduce automated unit and integration tests.
+- Improve security and deploy the application.
+- Explore AI-assisted extraction while retaining human verification.
 
-## Disclaimer
+## Demo
 
-This application is a prototype for invoice verification. Its results are intended to assist human reviewers and should not be treated as automatic payment approval.
+Demo video: [Add your 3–5 minute demo video link here]
+
+## GitHub Repository
+
+https://github.com/ishwarya-dev802/AI-Invoice-Verifier
